@@ -9,7 +9,7 @@ class TetoDaIaAtingido
 {
     use Dispatchable;
 
-    public function __construct(public readonly int $percentual, public readonly ?Model $instituicao)
+    public function __construct(public readonly int $percentual, public readonly ?Model $instituicao, public readonly bool $chavePropria = false)
     {
     }
 }

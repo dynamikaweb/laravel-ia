@@ -2,6 +2,7 @@
 
 namespace DynamikaSolucoesWeb\Ia\Support;
 
+use DynamikaSolucoesWeb\Ia\Credencial;
 use DynamikaSolucoesWeb\Ia\Enums\NivelDoModelo;
 use SensitiveParameter;
 
@@ -18,6 +19,11 @@ final readonly class ModeloEscolhido
     public static function doNivel(NivelDoModelo $nivel): self
     {
         return new self((string) config('ia.fornecedor'), (string) config("ia.modelos.{$nivel->value}"), (string) config('ia.chave'));
+    }
+
+    public static function daCredencial(Credencial $credencial): self
+    {
+        return new self($credencial->fornecedor, $credencial->modelo, $credencial->chave);
     }
 
     public static function doTexto(string $texto): self

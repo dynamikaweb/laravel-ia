@@ -22,6 +22,7 @@ class UsoDeIa extends Model
     {
         return [
             'situacao' => SituacaoDoUso::class,
+            'chave_propria' => 'boolean',
             'tokens_entrada' => 'integer',
             'tokens_saida' => 'integer',
             'tokens_cache' => 'integer',

@@ -67,6 +67,7 @@ abstract class TestCase extends Testbench
             $tabela->string('recurso', 60);
             $tabela->string('fornecedor', 40);
             $tabela->string('modelo', 100);
+            $tabela->boolean('chave_propria')->default(false);
             $tabela->string('situacao', 20);
             $tabela->unsignedInteger('tokens_entrada')->nullable();
             $tabela->unsignedInteger('tokens_saida')->nullable();

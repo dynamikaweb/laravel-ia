@@ -25,7 +25,7 @@ class Execucao
         return $modelo->preco->maximo($this->agente($recurso, $this->dadosPessoais($recurso, $sigilo))->bytes(), $recurso->limiteDaResposta());
     }
 
-    public function executar(RecursoDeIa $recurso, Sigilo $sigilo, ModeloEscolhido $modelo, int $segundos, string $etiqueta, ?Model $instituicao = null, ?Model $quem = null): Resultado
+    public function executar(RecursoDeIa $recurso, Sigilo $sigilo, ModeloEscolhido $modelo, int $segundos, string $etiqueta, ?Model $instituicao = null, ?Model $quem = null, bool $chavePropria = false, bool $comTeto = true): Resultado
     {
         if ($sigilo === Sigilo::SIGILOSO) {
             return $this->semChamada(SituacaoDaResposta::SIGILOSA);
@@ -45,7 +45,7 @@ class Execucao
             'modelo' => $modelo->nome,
             'quem_type' => $quem?->getMorphClass(),
             'quem_id' => $quem?->getKey(),
-        ], $instituicao);
+        ], $instituicao, $chavePropria, $comTeto);
 
         if (! $uso) {
             return $this->semChamada(SituacaoDaResposta::SEM_SALDO);
@@ -63,7 +63,7 @@ class Execucao
 
         $situacao = $this->situacao($resposta, $agente);
         $this->fechar($uso, $situacao, $resposta, $preco, $this->milissegundos($inicio));
-        $this->saldo->avisarSePerto($instituicao);
+        $this->saldo->avisarSePerto($instituicao, $chavePropria);
 
         if ($situacao !== SituacaoDoUso::PRONTO) {
             return new Resultado(new RespostaDeIa(SituacaoDaResposta::FALHOU), $uso);

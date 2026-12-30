@@ -34,19 +34,18 @@ class ComandosTest extends TestCase
     /** @return array<string, array{int, string}> */
     public static function problemas(): array
     {
-        return ['chave' => [401, 'recusou a chave'], 'modelo' => [404, 'não conhece esse modelo'], 'crédito' => [402, 'acabou o crédito'], 'fora do ar' => [529, 'fora do ar'], 'outro' => [400, 'erro 400']];
+        return ['chave' => [401, 'recusou a chave'], 'modelo' => [404, 'não conhece esse modelo'], 'crédito' => [402, 'acabou o crédito'], 'fora do ar' => [529, 'fora do ar'], 'outro' => [400, 'erro 400. Resposta dele: recusado para ***']];
     }
 
     #[DataProvider('problemas')]
-    public function test_testar_explica_o_problema_sem_mostrar_a_resposta_nem_a_chave(int $status, string $esperado): void
+    public function test_testar_explica_o_problema_sem_mostrar_a_chave(int $status, string $esperado): void
     {
-        Http::fake(['*' => Http::response(['type' => 'error', 'error' => ['type' => 'x', 'message' => 'corpo-do-erro']], $status)]);
+        Http::fake(['*' => Http::response(['type' => 'error', 'error' => ['type' => 'x', 'message' => 'recusado para chave-de-teste']], $status)]);
 
         [$codigo, $saida] = $this->rodar('ia:testar');
 
         $this->assertSame(1, $codigo);
         $this->assertStringContainsString($esperado, $saida);
-        $this->assertStringNotContainsString('corpo-do-erro', $saida);
         $this->assertStringNotContainsString('chave-de-teste', $saida);
     }
 
