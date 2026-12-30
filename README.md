@@ -95,7 +95,7 @@ return $resposta->pronta() ? $resposta['texto'] : null;
 - **Não chame dentro de uma transação do banco:** a reserva do saldo se perde.
 - A resposta é texto sem HTML, mas continua sendo de fora: a tela escapa como sempre.
 
-O evento `TetoDaIaAtingido` sai uma vez por mês em 80% e outra quando um pedido é recusado por falta de saldo (100). `instituicao` nula é o teto geral.
+O evento `TetoDaIaAtingido` sai uma vez por mês em 80% e outra quando um pedido é recusado por falta de saldo (100). `instituicao` nula é o teto geral. Se o teto mudar no mês, os avisos valem de novo para o novo valor.
 
 ## Limites conhecidos
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Teto mudado no meio do mês volta a avisar: em 80% e no novo valor.
+
 ## 0.2.0
 
 - Chave, fornecedor e modelo próprios de cada instituição, pelo contrato `CredenciaisDaInstituicao`. O gasto com chave própria não conta no teto geral.

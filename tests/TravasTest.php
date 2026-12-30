@@ -197,6 +197,24 @@ class TravasTest extends TestCase
         $this->assertTrue(Event::dispatched(TetoDaIaAtingido::class)->every(fn (array $e) => $e[0]->instituicao->is($instituicao)));
     }
 
+    public function test_teto_aumentado_no_mes_avisa_de_novo(): void
+    {
+        Event::fake([TetoDaIaAtingido::class]);
+        IaDeTeste::responder(['simplificar' => ['texto' => 'ok']]);
+        $instituicao = $this->instituicao(teto: 1);
+        $this->gasto($instituicao, 850_000);
+        $this->pedir(instituicao: $instituicao);
+
+        $instituicao->update(['teto' => 2]);
+        $this->pedir(instituicao: $instituicao);
+        Event::assertDispatchedTimes(TetoDaIaAtingido::class, 1);
+
+        $this->gasto($instituicao, 800_000);
+        $this->pedir(instituicao: $instituicao);
+        $this->pedir(instituicao: $instituicao);
+        Event::assertDispatchedTimes(TetoDaIaAtingido::class, 2);
+    }
+
     /** @return array<string, array{int|string, bool}> */
     public static function falhas(): array
     {

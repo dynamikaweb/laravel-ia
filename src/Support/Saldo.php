@@ -34,7 +34,7 @@ class Saldo
         if (! $uso) {
             foreach ($this->tetos($instituicao, $chavePropria) as [$dono, $teto]) {
                 if ($this->gasto($dono, $chavePropria) + $micros > $teto) {
-                    $this->avisar(100, $dono, $chavePropria);
+                    $this->avisar(100, $dono, $chavePropria, $teto);
                 }
             }
         }
@@ -46,7 +46,7 @@ class Saldo
     {
         foreach ($this->tetos($instituicao, $chavePropria) as [$dono, $teto]) {
             if ($teto > 0 && $this->gasto($dono, $chavePropria) >= $teto * 0.8) {
-                $this->avisar(80, $dono, $chavePropria);
+                $this->avisar(80, $dono, $chavePropria, $teto);
             }
         }
     }
@@ -82,9 +82,9 @@ class Saldo
         return (int) round($dolares * self::MICROS);
     }
 
-    private function avisar(int $percentual, ?Model $instituicao, bool $chavePropria): void
+    private function avisar(int $percentual, ?Model $instituicao, bool $chavePropria, int $teto): void
     {
-        $chave = implode(':', ['ia-teto', $instituicao?->getKey() ?? 'geral', $chavePropria ? 'propria' : 'sistema', now()->format('Y-m'), $percentual]);
+        $chave = implode(':', ['ia-teto', $instituicao?->getKey() ?? 'geral', $chavePropria ? 'propria' : 'sistema', now()->format('Y-m'), $percentual, $teto]);
 
         if (Cache::add($chave, true, now()->endOfMonth()->addDay())) {
             TetoDaIaAtingido::dispatch($percentual, $instituicao, $chavePropria);
