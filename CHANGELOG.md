@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Chave, fornecedor e modelo próprios de cada instituição, pelo contrato `CredenciaisDaInstituicao`. O gasto com chave própria não conta no teto geral.
+- `IaService::testar`, para conferir uma chave antes de salvar.
+- Na OpenAI, as respostas não ficam guardadas (`store` desligado).
+- O teste de conexão diz o motivo da recusa: chave sem workspace, chave inválida, conta sem crédito ou, nos outros casos, a mensagem do fornecedor.
+- `opcoes_do_fornecedor`, para mandar opções próprias de cada fornecedor, como o nível de raciocínio.
+- **Exige a coluna `chave_propria`** (booleano, padrão falso) em `ia_usos`.
+
 ## 0.1.0
 
 - Recursos com formato fixo de resposta, sobre o `laravel/ai`.

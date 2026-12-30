@@ -23,6 +23,7 @@ Schema::create('ia_usos', function (Blueprint $table) {
     $table->string('recurso', 60);
     $table->string('fornecedor', 40);
     $table->string('modelo', 100);
+    $table->boolean('chave_propria')->default(false);
     $table->string('situacao', 20);
     $table->unsignedInteger('tokens_entrada')->nullable();
     $table->unsignedInteger('tokens_saida')->nullable();
@@ -58,6 +59,19 @@ $this->app->bind(PoliticaDaIa::class, PoliticaDaInstituicao::class);
 
 Use `bind`, não `singleton`, por causa do modo worker (Octane).
 
+**Chave da própria instituição (opcional).** O sistema diz qual é, e nulo usa a chave geral:
+
+```php
+$this->app->bind(CredenciaisDaInstituicao::class, ChavesDasInstituicoes::class);
+
+public function propria(Model $instituicao): ?Credencial
+{
+    return new Credencial('gemini', 'nome-do-modelo', $chave);
+}
+```
+
+Com chave própria, vale só o teto da instituição: o gasto não entra no teto geral. Se a chave própria falhar, o pedido falha; nunca passa para a chave geral. A chave geral (`ia.ligada`) e a `PoliticaDaIa` continuam valendo.
+
 ## Uso
 
 O recurso estende `RecursoDeIa` (exemplos em `tests/Fixtures`) e o Service pede:
@@ -76,6 +90,7 @@ return $resposta->pronta() ? $resposta['texto'] : null;
 
 - `pedir` não lança erro: confira `pronta()` ou `situacao`.
 - `naFila: true` usa o tempo longo. O Job é do sistema e leva só o id do registro.
+- `testar(new Credencial(...), $instituicao)` faz um pedido pequeno e devolve `ok` e `mensagem`, sem conferir o teto. Serve para o botão de teste da tela.
 - `disponivel()` diz se o botão deve aparecer; `gastoDoMesEmDolares()` serve para a tela de gasto.
 - **Não chame dentro de uma transação do banco:** a reserva do saldo se perde.
 - A resposta é texto sem HTML, mas continua sendo de fora: a tela escapa como sempre.
@@ -124,6 +139,16 @@ php artisan ia:avaliar sugestao --modelo=anthropic:modelo-a --modelo=openai:mode
 Mostra acertos, custo e tempo de cada modelo, e se atingiu a `meta()` (90% se não for mudada). **Gasta de verdade:** mostra o custo máximo e pergunta antes, e conta no teto geral. `--casos=5` faz só os primeiros, `--detalhes` mostra a resposta errada e `--sim` não pergunta.
 
 Outro fornecedor precisa da própria chave (`IA_CHAVE_ANTHROPIC`, `IA_CHAVE_OPENAI` ou `IA_CHAVE_GEMINI`) e do preço do modelo.
+
+## Opções do fornecedor
+
+Vão em toda chamada àquele fornecedor. O raciocínio dos modelos GPT-6, por exemplo, conta no limite e no tempo da resposta:
+
+```php
+'opcoes_do_fornecedor' => ['openai' => ['reasoning' => ['effort' => 'low']]],
+```
+
+Na OpenAI, o pacote sempre desliga o `store`: a resposta não fica guardada para consulta. Os registros de uso indevido dela seguem a política da OpenAI.
 
 ## Testes no sistema
 
