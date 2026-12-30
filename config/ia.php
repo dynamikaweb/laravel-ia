@@ -8,6 +8,7 @@ return [
         'economico' => env('IA_MODELO_ECONOMICO'),
         'capaz' => env('IA_MODELO_CAPAZ'),
     ],
+    'opcoes_do_fornecedor' => [],
     'precos' => [],
     'teto_mensal' => 0,
     'teto_padrao_da_instituicao' => 0,

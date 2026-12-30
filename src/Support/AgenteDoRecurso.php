@@ -6,12 +6,14 @@ use DynamikaSolucoesWeb\Ia\Recursos\RecursoDeIa;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
 use Laravel\Ai\Contracts\Agent;
+use Laravel\Ai\Contracts\HasProviderOptions;
 use Laravel\Ai\Contracts\HasStructuredOutput;
+use Laravel\Ai\Enums\Lab;
 use Laravel\Ai\ObjectSchema;
 use Laravel\Ai\Promptable;
 
 /** @internal */
-class AgenteDoRecurso implements Agent, HasStructuredOutput
+class AgenteDoRecurso implements Agent, HasProviderOptions, HasStructuredOutput
 {
     use Promptable;
 
@@ -45,6 +47,12 @@ class AgenteDoRecurso implements Agent, HasStructuredOutput
     public function maxTokens(): int
     {
         return $this->recurso->limiteDaResposta();
+    }
+
+    /** @return array<string, mixed> */
+    public function providerOptions(Lab|string $provider): array
+    {
+        return config('ia.opcoes_do_fornecedor')[$provider instanceof Lab ? $provider->value : $provider] ?? [];
     }
 
     /** @return array<string, mixed> */

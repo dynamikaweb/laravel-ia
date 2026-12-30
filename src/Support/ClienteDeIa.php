@@ -13,7 +13,7 @@ class ClienteDeIa
     {
         return $agente->prompt(
             $agente->mensagem,
-            provider: [Ai::build(['driver' => $fornecedor, 'key' => $chave, 'models' => ['text' => ['default' => $modelo]]])],
+            provider: [Ai::build(['driver' => $fornecedor, 'key' => $chave, 'models' => ['text' => ['default' => $modelo]]] + ($fornecedor === 'openai' ? ['store' => false] : []))],
             timeout: $segundos,
         );
     }

@@ -52,6 +52,26 @@ class ProvaDoLaravelAiTest extends TestCase
         $this->assertStringContainsString('"enum":["poda","iptu"]', $this->enviado()->body());
     }
 
+    public function test_openai_nao_guarda_a_resposta_e_recebe_as_opcoes_do_fornecedor(): void
+    {
+        config(['ia.opcoes_do_fornecedor' => ['openai' => ['reasoning' => ['effort' => 'low']]]]);
+
+        $this->responder('openai', '{"servicos":[]}');
+        $this->chamar('openai', 'gpt-6-luna');
+        $this->assertFalse($this->enviado()->data()['store']);
+        $this->assertSame(['effort' => 'low'], $this->enviado()->data()['reasoning']);
+    }
+
+    public function test_opcoes_de_um_fornecedor_nao_vao_para_outro(): void
+    {
+        config(['ia.opcoes_do_fornecedor' => ['openai' => ['reasoning' => ['effort' => 'low']]]]);
+
+        $this->responder('anthropic', '{"servicos":[]}');
+        $this->chamar('anthropic', 'claude-haiku-5-5');
+        $this->assertArrayNotHasKey('store', $this->enviado()->data());
+        $this->assertArrayNotHasKey('reasoning', $this->enviado()->data());
+    }
+
     public function test_dados_vao_separados_das_instrucoes(): void
     {
         $this->responder('anthropic', '{"servicos":[]}');
