@@ -1,0 +1,14 @@
+<?php
+
+namespace DynamikaSolucoesWeb\Ia\Tests\Fixtures;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Instituicao extends Model
+{
+    public $timestamps = false;
+
+    protected $table = 'instituicoes';
+
+    protected $guarded = [];
+}

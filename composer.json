@@ -1,0 +1,43 @@
+{
+    "name": "dynamikasolucoesweb/laravel-ia",
+    "description": "IA para sistemas Laravel com sigilo, retirada de dados pessoais, teto de gasto e registro de uso, sobre o laravel/ai.",
+    "keywords": ["laravel", "ia", "ai", "lgpd", "dynamika"],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Dynamika Soluções Web"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "laravel/ai": "^1.7",
+        "laravel/framework": "^12.62|^13.15"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "DynamikaSolucoesWeb\\Ia\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DynamikaSolucoesWeb\\Ia\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DynamikaSolucoesWeb\\Ia\\IaServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
