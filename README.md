@@ -70,7 +70,7 @@ public function propria(Model $instituicao): ?Credencial
 }
 ```
 
-Um quarto valor, opcional, é o modelo dos recursos de nível `CAPAZ`, do mesmo fornecedor, porque a chave é uma só. Sem ele, o primeiro atende aos dois níveis.
+Um quarto valor, opcional, é o modelo dos recursos de nível `AVANCADO`, do mesmo fornecedor, porque a chave é uma só. Sem ele, o primeiro atende aos dois níveis.
 
 Com chave própria, vale só o teto da instituição: o gasto não entra no teto geral. Se a chave própria falhar, o pedido falha; nunca passa para a chave geral. A chave geral (`ia.ligada`) e a `PoliticaDaIa` continuam valendo.
 

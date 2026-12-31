@@ -34,22 +34,22 @@ class ChavePropriaTest extends TestCase
         $this->assertSame([true, false], UsoDeIa::orderBy('id')->get()->pluck('chave_propria')->all());
     }
 
-    public function test_recurso_capaz_usa_o_segundo_modelo_e_sem_ele_o_primeiro(): void
+    public function test_recurso_avancado_usa_o_segundo_modelo_e_sem_ele_o_primeiro(): void
     {
         $a = $this->instituicao();
         $ia = IaDeTeste::responder(['simplificar' => ['texto' => 'ok']]);
-        $capaz = new class('Um pedido comum') extends Simplificar
+        $avancado = new class('Um pedido comum') extends Simplificar
         {
             public function nivel(): NivelDoModelo
             {
-                return NivelDoModelo::CAPAZ;
+                return NivelDoModelo::AVANCADO;
             }
         };
 
-        foreach (['claude-sonnet-5-6', null] as $modeloCapaz) {
-            $this->comChave($a, new Credencial('anthropic', 'claude-haiku-5-5', 'chave-da-instituicao', $modeloCapaz));
+        foreach (['claude-sonnet-5-6', null] as $modeloAvancado) {
+            $this->comChave($a, new Credencial('anthropic', 'claude-haiku-5-5', 'chave-da-instituicao', $modeloAvancado));
             $this->assertTrue($this->pedir($a)->pronta());
-            $this->assertTrue($this->ia()->pedir($capaz, $a, Sigilo::PESSOAL)->pronta());
+            $this->assertTrue($this->ia()->pedir($avancado, $a, Sigilo::PESSOAL)->pronta());
         }
 
         $this->assertSame(['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-haiku-5-5', 'claude-haiku-5-5'], array_column($ia->enviados, 'modelo'));

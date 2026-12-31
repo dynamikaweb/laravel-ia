@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- **Muda nomes:** o nível `CAPAZ` passa a ser `AVANCADO`. Troque `NivelDoModelo::CAPAZ` por `NivelDoModelo::AVANCADO`, `ia.modelos.capaz` por `ia.modelos.avancado`, `IA_MODELO_CAPAZ` por `IA_MODELO_AVANCADO` e `modeloCapaz` por `modeloAvancado`. Sem a troca na configuração, os recursos desse nível ficam sem modelo.
+
 ## 0.3.0
 
 - A chave própria aceita um segundo modelo, para os recursos de nível `CAPAZ`: `new Credencial($fornecedor, $modelo, $chave, $modeloCapaz)`. Sem ele, o primeiro atende aos dois níveis, como antes.

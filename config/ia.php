@@ -6,7 +6,7 @@ return [
     'chave' => env('IA_CHAVE'),
     'modelos' => [
         'economico' => env('IA_MODELO_ECONOMICO'),
-        'capaz' => env('IA_MODELO_CAPAZ'),
+        'avancado' => env('IA_MODELO_AVANCADO'),
     ],
     'opcoes_do_fornecedor' => [],
     'precos' => [],

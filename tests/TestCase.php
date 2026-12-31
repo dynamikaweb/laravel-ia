@@ -34,7 +34,7 @@ abstract class TestCase extends Testbench
             'cache.default' => 'array',
             'ia.ligada' => true,
             'ia.chave' => 'chave-de-teste',
-            'ia.modelos' => ['economico' => 'claude-haiku-5-5', 'capaz' => 'claude-sonnet-5-6'],
+            'ia.modelos' => ['economico' => 'claude-haiku-5-5', 'avancado' => 'claude-sonnet-5-6'],
             'ia.precos' => [
                 'claude-haiku-5-5' => ['entrada' => 0.10, 'saida' => 0.50, 'ate_tokens' => 100_000],
                 'claude-sonnet-5-6' => ['entrada' => 2, 'saida' => 10, 'cache_lido' => 0.10],
