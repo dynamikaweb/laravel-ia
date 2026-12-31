@@ -21,9 +21,9 @@ final readonly class ModeloEscolhido
         return new self((string) config('ia.fornecedor'), (string) config("ia.modelos.{$nivel->value}"), (string) config('ia.chave'));
     }
 
-    public static function daCredencial(Credencial $credencial): self
+    public static function daCredencial(Credencial $credencial, NivelDoModelo $nivel = NivelDoModelo::ECONOMICO): self
     {
-        return new self($credencial->fornecedor, $credencial->modelo, $credencial->chave);
+        return new self($credencial->fornecedor, $credencial->modeloDoNivel($nivel), $credencial->chave);
     }
 
     public static function doTexto(string $texto): self

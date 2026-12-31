@@ -4,6 +4,7 @@ namespace DynamikaSolucoesWeb\Ia\Tests;
 
 use DynamikaSolucoesWeb\Ia\Contracts\CredenciaisDaInstituicao;
 use DynamikaSolucoesWeb\Ia\Credencial;
+use DynamikaSolucoesWeb\Ia\Enums\NivelDoModelo;
 use DynamikaSolucoesWeb\Ia\Enums\Sigilo;
 use DynamikaSolucoesWeb\Ia\Enums\SituacaoDaResposta;
 use DynamikaSolucoesWeb\Ia\Events\TetoDaIaAtingido;
@@ -31,6 +32,27 @@ class ChavePropriaTest extends TestCase
 
         $this->assertSame([['chave-da-instituicao', 'claude-sonnet-5-6'], ['chave-de-teste', 'claude-haiku-5-5']], array_map(fn (array $e) => [$e['chave'], $e['modelo']], $ia->enviados));
         $this->assertSame([true, false], UsoDeIa::orderBy('id')->get()->pluck('chave_propria')->all());
+    }
+
+    public function test_recurso_capaz_usa_o_segundo_modelo_e_sem_ele_o_primeiro(): void
+    {
+        $a = $this->instituicao();
+        $ia = IaDeTeste::responder(['simplificar' => ['texto' => 'ok']]);
+        $capaz = new class('Um pedido comum') extends Simplificar
+        {
+            public function nivel(): NivelDoModelo
+            {
+                return NivelDoModelo::CAPAZ;
+            }
+        };
+
+        foreach (['claude-sonnet-5-6', null] as $modeloCapaz) {
+            $this->comChave($a, new Credencial('anthropic', 'claude-haiku-5-5', 'chave-da-instituicao', $modeloCapaz));
+            $this->assertTrue($this->pedir($a)->pronta());
+            $this->assertTrue($this->ia()->pedir($capaz, $a, Sigilo::PESSOAL)->pronta());
+        }
+
+        $this->assertSame(['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-haiku-5-5', 'claude-haiku-5-5'], array_column($ia->enviados, 'modelo'));
     }
 
     public function test_gasto_com_chave_propria_fica_fora_do_teto_geral(): void
@@ -117,17 +139,17 @@ class ChavePropriaTest extends TestCase
         return $this->ia()->pedir(new Simplificar('Um pedido comum'), $instituicao, Sigilo::PESSOAL);
     }
 
-    private function comChave(Instituicao $dona): void
+    private function comChave(Instituicao $dona, Credencial $credencial = new Credencial('anthropic', 'claude-sonnet-5-6', 'chave-da-instituicao')): void
     {
-        $this->app->bind(CredenciaisDaInstituicao::class, fn () => new class($dona) implements CredenciaisDaInstituicao
+        $this->app->bind(CredenciaisDaInstituicao::class, fn () => new class($dona, $credencial) implements CredenciaisDaInstituicao
         {
-            public function __construct(private Instituicao $dona)
+            public function __construct(private Instituicao $dona, private Credencial $credencial)
             {
             }
 
             public function propria(Model $instituicao): ?Credencial
             {
-                return $instituicao->is($this->dona) ? new Credencial('anthropic', 'claude-sonnet-5-6', 'chave-da-instituicao') : null;
+                return $instituicao->is($this->dona) ? $this->credencial : null;
             }
         });
     }

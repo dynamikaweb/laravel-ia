@@ -62,7 +62,7 @@ class IaService
         }
 
         $propria = $this->propria($instituicao);
-        $modelo = $propria ? ModeloEscolhido::daCredencial($propria) : ModeloEscolhido::doNivel($recurso->nivel());
+        $modelo = $propria ? ModeloEscolhido::daCredencial($propria, $recurso->nivel()) : ModeloEscolhido::doNivel($recurso->nivel());
 
         if ($falta = $modelo->falta()) {
             Log::error('IA ligada, mas mal configurada.', ['recurso' => $recurso->nome(), 'falta' => $falta]);

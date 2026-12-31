@@ -70,6 +70,8 @@ public function propria(Model $instituicao): ?Credencial
 }
 ```
 
+Um quarto valor, opcional, é o modelo dos recursos de nível `CAPAZ`, do mesmo fornecedor, porque a chave é uma só. Sem ele, o primeiro atende aos dois níveis.
+
 Com chave própria, vale só o teto da instituição: o gasto não entra no teto geral. Se a chave própria falhar, o pedido falha; nunca passa para a chave geral. A chave geral (`ia.ligada`) e a `PoliticaDaIa` continuam valendo.
 
 ## Uso
@@ -90,7 +92,7 @@ return $resposta->pronta() ? $resposta['texto'] : null;
 
 - `pedir` não lança erro: confira `pronta()` ou `situacao`.
 - `naFila: true` usa o tempo longo. O Job é do sistema e leva só o id do registro.
-- `testar(new Credencial(...), $instituicao)` faz um pedido pequeno e devolve `ok` e `mensagem`, sem conferir o teto. Serve para o botão de teste da tela.
+- `testar(new Credencial(...), $instituicao)` faz um pedido pequeno e devolve `ok` e `mensagem`, sem conferir o teto. Serve para o botão de teste da tela. Confere só o primeiro modelo: para o segundo, chame de novo com ele no lugar do primeiro.
 - `disponivel()` diz se o botão deve aparecer; `gastoDoMesEmDolares()` serve para a tela de gasto.
 - **Não chame dentro de uma transação do banco:** a reserva do saldo se perde.
 - A resposta é texto sem HTML, mas continua sendo de fora: a tela escapa como sempre.

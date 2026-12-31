@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- A chave própria aceita um segundo modelo, para os recursos de nível `CAPAZ`: `new Credencial($fornecedor, $modelo, $chave, $modeloCapaz)`. Sem ele, o primeiro atende aos dois níveis, como antes.
+
 ## 0.2.1
 
 - Teto mudado no meio do mês volta a avisar: em 80% e no novo valor.
